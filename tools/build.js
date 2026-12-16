@@ -230,7 +230,7 @@ ${headCss(names)}${RESPONSIVE}</style>
 }
 
 function serve(dir) {
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.css': 'text/css' };
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.css': 'text/css', '.mp4': 'video/mp4' };
   return new Promise((resolve) => {
     const srv = http.createServer((req, res) => {
       let u = decodeURIComponent(req.url.split('?')[0].split('#')[0]);

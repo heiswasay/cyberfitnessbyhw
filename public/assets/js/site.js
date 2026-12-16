@@ -63,4 +63,47 @@
     var btn = form.querySelector('[type="submit"]');
     if (btn) { btn.textContent = 'Opening WhatsApp…'; setTimeout(function () { btn.textContent = 'Sent — check WhatsApp'; }, 1200); }
   });
+
+  /* ── Local currency: GBP for UK visitors, USD everywhere else ── */
+  var GBP_RATE = 0.8; // £ price = US$ price × 0.8 (keeps every "save" figure consistent)
+  var cur = 'USD';
+  function toGBP(n) {
+    var v = parseFloat(n) * GBP_RATE;
+    return n.indexOf('.') !== -1 ? v.toFixed(2) : String(Math.round(v));
+  }
+  function convert(root) {
+    if (cur !== 'GBP' || !root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) if (/\$\d|\bUSD\b/.test(n.nodeValue)) list.push(n);
+    list.forEach(function (t) {
+      t.nodeValue = t.nodeValue.replace(/\$(\d+(?:\.\d+)?)/g, function (m, d) { return '£' + toGBP(d); }).replace(/\bUSD\b/g, 'GBP');
+    });
+  }
+  function applyCurrency(c) {
+    if (c !== 'GBP' || cur === 'GBP') return;
+    cur = 'GBP';
+    document.documentElement.setAttribute('data-currency', 'GBP');
+    var root = document.getElementById('root') || document.body;
+    convert(root);
+    try { new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') convert(m.target.parentNode); m.addedNodes && m.addedNodes.forEach(function (x) { convert(x.nodeType === 3 ? x.parentNode : x); }); }); }).observe(root, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  }
+  window.cfCurrency = function () { return cur; };
+  function detect() {
+    if (navigator.webdriver) return;
+    var q = (location.search.match(/[?&]currency=(gbp|usd)/i) || [])[1];
+    if (q) { if (q.toUpperCase() === 'GBP') applyCurrency('GBP'); return; }
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var cached = null;
+    try { cached = sessionStorage.getItem('cf-country'); } catch (e) {}
+    function use(cc) { if ((cc || '').toUpperCase() === 'GB') applyCurrency('GBP'); }
+    if (cached) return use(cached);
+    if (/^Europe\/(London|Belfast)$|^Europe\/(Jersey|Guernsey|Isle_of_Man)$/.test(tz)) use('GB');
+    fetch('/api/geo', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.country) return;
+      try { sessionStorage.setItem('cf-country', j.country); } catch (e) {}
+      use(j.country);
+    }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', detect); else setTimeout(detect, 0);
 })();

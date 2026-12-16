@@ -41,10 +41,10 @@ img{display:block}
   <div style="display: flex; align-items: center; gap: 16px;">
     <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em;">Coaches</h2>
     <span style="flex: 1; height: 1px; background: #F0D6DF;"></span>
-    <span style="font-size: 14px; font-weight: 700; color: #6B5A69;">9 certified trainers</span>
+    <span style="font-size: 14px; font-weight: 700; color: #6B5A69;">12 certified trainers</span>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px;">
-    <sc-for list="{{coaches}}" as="c" hint-placeholder-count="9">
+    <sc-for list="{{coaches}}" as="c" hint-placeholder-count="12">
       <article style="border-radius: 28px; background: #FFFFFF; border: 1px solid #F5E1E8; overflow: hidden; display: flex; flex-direction: column;">
         <div style="position: relative; aspect-ratio: 4 / 4.2; background: #F6DCE4;">
           <img src="{{c.img}}" alt="{{c.name}}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
@@ -152,23 +152,26 @@ class Component extends DCLogic {
   renderVals() {
     return {
       coaches: [
-        { img: '/_blob/4994575c0e4cb69e0f5996533099cf16', name: 'Hijab Wasif', role: 'Founder & Lead Trainer', tag: 'Founder', bio: 'Certified strength & conditioning coach on a mission to transform how women access fitness in the digital age.' },
-        { img: '/_blob/177bc6cd012b84370d01f84c6e8637b3', name: 'Efra Shaikh', role: 'Head of Operations & Lead Trainer', tag: '6 yrs online', bio: 'Certified fitness instructor building structured, effective and easy-to-follow plans for every fitness level.' },
-        { img: '/_blob/4bb3c784a9ecf77dea55f107ae4ee9e3', name: 'Hussain Fareed', role: 'Strength Coach · Fat-loss expert', tag: '7 yrs', bio: 'Custom programs combining functional strength training and nutrition strategies for sustainable fat loss.' },
-        { img: '/_blob/a26e0b53520256c14b21bed3d9d2c70f', name: 'Moiz Mateen', role: 'Wellness & Strength Coach', tag: '5 yrs', bio: 'Level 2 certified wellness and strength coach with experience in personal and online training.' },
-        { img: '/_blob/2749c8758d463a30cb9232392fdbb191', name: 'Qafiya Ghouri', role: 'Strength & HIIT Instructor', tag: 'S&C · HIIT', bio: 'Strength & conditioning, circuit training, yoga and body transformation, with a supportive, encouraging style.' },
-        { img: '/_blob/3d588c7f2af5c275477521addf000182', name: 'Rabbia Shaikh', role: 'Strength & HIIT Instructor', tag: '2 yrs', bio: 'Safe progress, smart routines and a plan made just for you — fitness that fits your lifestyle.' },
-        { img: '/_blob/36747d447847780dd04674e3f68da86f', name: 'Madiha Mateen', role: 'Beginner Exercise Instructor', tag: 'Beginners', bio: 'Certified instructor with experience in online and one-on-one personal training for newcomers.' },
-        { img: '/_blob/dac5a81dea58eb2f9645f850c5e25a1e', name: 'Afshan Khan', role: 'International Zumba Instructor', tag: 'Zumba', bio: 'High-energy, fun Zumba classes that help you hit your goals from the comfort of home.' },
-        { img: '/_blob/0a377ac22e455e67bc462b37b0f1ad18', name: 'Faiza Shehzad', role: 'Yin & Face Yoga Instructor', tag: '10+ yrs', bio: 'Restorative Yin Yoga and Face Yoga, rooted in meditation and pranayama, for renewal and inner balance.' }
+        { img: '/_blob/de29630abe4c3563f0a1774029d661b6', name: 'Hijab Wasif', role: 'Founder & Lead Trainer', tag: 'Founder', bio: 'Certified strength & conditioning coach on a mission to transform how women access fitness in the digital age.' },
+        { img: '/_blob/89cf26922c63d75f901eb6b9042d46b2', name: 'Efra Shaikh', role: 'Head of Operations & Lead Trainer', tag: '6 yrs online', bio: 'Certified fitness instructor building structured, effective and easy-to-follow plans for every fitness level.' },
+        { img: '/_blob/a9b977406e480a5aeda48b6929574399', name: 'Hussain Fareed', role: 'Strength Coach · Fat-loss expert', tag: '7 yrs', bio: 'Custom programs combining functional strength training and nutrition strategies for sustainable fat loss.' },
+        { img: '/_blob/03116a9cb16aa81e24d729a693be3496', name: 'Moiz Mateen', role: 'Wellness & Strength Coach', tag: '5 yrs', bio: 'Level 2 certified wellness and strength coach with experience in personal and online training.' },
+        { img: '/_blob/8a6775ae1b1dc6355836449ad6a88992', name: 'Qafiya Ghouri', role: 'Strength & HIIT Instructor', tag: 'S&C · HIIT', bio: 'Strength & conditioning, circuit training, yoga and body transformation, with a supportive, encouraging style.' },
+        { img: '/_blob/ac68375be4ef990e942bdcf58744949d', name: 'Rabbia Shaikh', role: 'Strength & HIIT Instructor', tag: '2 yrs', bio: 'Safe progress, smart routines and a plan made just for you — fitness that fits your lifestyle.' },
+        { img: '/_blob/e96dcf256fba6e8890830393cbed9912', name: 'Madiha Mateen', role: 'Beginner Exercise Instructor', tag: 'Beginners', bio: 'Certified instructor with experience in online and one-on-one personal training for newcomers.' },
+        { img: '/_blob/95fc3f5d2e40fed45d4c6cf744cf36d2', name: 'Afshan Khan', role: 'International Zumba Instructor', tag: 'Zumba', bio: 'High-energy, fun Zumba classes that help you hit your goals from the comfort of home.' },
+        { img: '/_blob/5bb4cdb7bf84d1a680492b6bcfc5e871', name: 'Faiza Shehzad', role: 'Yin & Face Yoga Instructor', tag: '10+ yrs', bio: 'Restorative Yin Yoga and Face Yoga, rooted in meditation and pranayama, for renewal and inner balance.' },
+        { img: '/_blob/296b592f82aefbaf66d286c6c17a7d84', name: 'Sameer', role: 'CO Session Coach', tag: 'CO Sessions', bio: 'Leads the daytime CO sessions, Monday to Friday, with clear cueing for every fitness level.' },
+        { img: '/_blob/0ae38a215d63a386c241d37fd0c0b3b3', name: 'Hira Hashir', role: 'HIIT Instructor', tag: 'HIIT', bio: 'Fast, focused evening HIIT that builds stamina and burns fat, Monday to Friday.' },
+        { img: '/_blob/0ff6e6136ef0e16112c3e3167c75f9e7', name: 'Hajra Siddiqui', role: 'Strength & Conditioning Coach', tag: 'S&C', bio: 'Late-evening strength & conditioning for members who train after work and family time.' }
       ],
       nutrition: [
-        { img: '/_blob/c9c8d0c657d890ad78621d7741b87111', name: 'Fatima Zehra', role: 'Registered Dietitian', tag: '7+ yrs', bio: 'Personalised nutrition and health optimisation, tailored to your goals and medical needs.' },
-        { img: '/_blob/5ef3099458901c7a921656bacd822c47', name: 'Munaum Sultan', role: 'Nutritionist', tag: '5+ yrs', bio: 'BSc Food & Nutrition, with clinical experience at Fatima Memorial Hospital. Evidence-based guidance for lasting health.' }
+        { img: '/_blob/5aea1433802402999f61a4850db32ac9', name: 'Fatima Zehra', role: 'Registered Dietitian', tag: '7+ yrs', bio: 'Personalised nutrition and health optimisation, tailored to your goals and medical needs.' },
+        { img: '/_blob/d3c3d1256805086345e61c2f66773228', name: 'Munaum Sultan', role: 'Nutritionist', tag: '5+ yrs', bio: 'BSc Food & Nutrition, with clinical experience at Fatima Memorial Hospital. Evidence-based guidance for lasting health.' }
       ],
       leaders: [
-        { img: '/_blob/478bdf2ce8af9562fc67ae337449e85f', name: 'Saba Sabir', role: 'Director, PR & Communication', bio: 'Journalist and producer with deep experience in media relations, storytelling and brand communication.' },
-        { img: '/_blob/98b2a8c4bbed307601bdab42d05e1faf', name: 'Umme Habiba', role: 'Head of Sales', bio: 'Qualified pharmacist with strong experience across the pharmacy and sales industries.' }
+        { img: '/_blob/d638c892ac063d8d3168637baa3fabeb', name: 'Saba Sabir', role: 'Director, PR & Communication', bio: 'Journalist and producer with deep experience in media relations, storytelling and brand communication.' },
+        { img: '/_blob/811a8140facf602256d0fb0e5b673f2c', name: 'Umme Habiba', role: 'Head of Sales', bio: 'Qualified pharmacist with strong experience across the pharmacy and sales industries.' }
       ]
     };
   }
