@@ -106,4 +106,18 @@
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', detect); else setTimeout(detect, 0);
+
+  /* ── Sound on/off button for videos marked data-sound-toggle ── */
+  function soundButtons() {
+    document.querySelectorAll('video[data-sound-toggle]').forEach(function (v) {
+      if (v.dataset.soundReady) return; v.dataset.soundReady = '1';
+      var box = v.parentNode; if (!box) return;
+      var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('style', 'position:absolute;right:12px;top:58px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:0;border-radius:999px;background:rgba(28,10,27,0.72);color:#fff;font:800 13px Aileron,sans-serif;cursor:pointer;');
+      function label() { b.textContent = v.muted ? '🔇 Tap for sound' : '🔊 Sound on'; b.setAttribute('aria-pressed', String(!v.muted)); }
+      b.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted) { v.play && v.play().catch(function () {}); } label(); });
+      label(); box.appendChild(b);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soundButtons); else setTimeout(soundButtons, 0);
 })();
