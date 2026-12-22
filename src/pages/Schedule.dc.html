@@ -95,19 +95,19 @@ class Component extends DCLogic {
     const data = [
       ['Strength Training', 'Qafiya Ghouri', 'wk', t(7, 30)],
       ['HIIT Workout', 'Afshan Khan', 'wk', t(8, 30)],
-      ['Circuit Training', 'Efra Shaikh', 'wk', t(10, 30)],
+      ['HIIT Circuit', 'Efra Shaikh', 'wk', t(10, 30), 'hiit'],
       ['Yoga', 'Faiza Shehzad', 'mth', t(11, 15)],
       ['Strength & Conditioning', 'Hijab Wasif', 'wk', t(12, 15)],
       ['CO Session', 'Sameer', 'wk', t(13, 0)],
-      ['Pilates', 'Madiha Mateen', 'wk', t(14, 0), 'pilates'],
+      ['Pilates', 'Madiha Mateen', 'wk', t(14, 0)],
       ['HIIT Workout', 'Rabbia Shaikh', 'wk', t(15, 0)],
-      ['Circuit Training', 'Efra Shaikh', 'wk', t(16, 0)],
+      ['HIIT Circuit', 'Efra Shaikh', 'wk', t(16, 0), 'hiit'],
       ['Chakras Activation', 'Faiza Shehzad', 'mth', t(17, 0), 'chakra'],
       ['Chakras Activation', 'Faiza Shehzad', 'sun', t(17, 0), 'chakra'],
       ['Yin Yoga', 'Faiza Shehzad', 'mth', t(18, 0)],
       ['HIIT Workout', 'Hira Hashir', 'wk', t(19, 0)],
       ['Beginner Knee-Friendly Workout', 'Madiha Mateen', 'wk', t(20, 0), 'beginner'],
-      ['Core Healing Session', 'Hijab Wasif', 'mtw', t(21, 0), 'core'],
+      ['Core Healing / Diastasis Recti', 'Hijab Wasif', 'mtw', t(21, 0), 'core'],
       ['Strength & Conditioning', 'Hajra Siddiqui', 'wk', t(21, 30)],
       ['CO Session', 'Hussain Fareed', 'wk', t(22, 30)],
       ['Extreme Fat Loss', 'Moiz Mateen', 'wk', t(23, 0), 'fatloss'],
@@ -118,7 +118,7 @@ class Component extends DCLogic {
       fatloss: { bg: '#FFD6E0', tag: 'Highlight', tagBg: '#ED3159', tagFg: '#FFFFFF' },
       chakra: { bg: '#FFF3B8', tag: 'Popular', tagBg: '#FBE836', tagFg: '#480E43' },
       beginner: { bg: '#FFF3B8', tag: 'Beginner', tagBg: '#FBE836', tagFg: '#480E43' },
-      pilates: { bg: '#FFF7F0', tag: 'New', tagBg: '#D09FC9', tagFg: '#480E43' }
+      hiit: { bg: '#FFE6EC', tag: 'Clients love', tagBg: '#ED3159', tagFg: '#FFFFFF' }
     };
     const now = new Date();
     const base = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
